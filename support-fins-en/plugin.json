@@ -1,7 +1,7 @@
 {
  "id": "support-fins-en",
  "name": "Support Fins",
- "version": "0.1.0",
+ "version": "0.1.1",
  "description": "Supports for 3D printing right in the model, after PrintFins: fins with tines and bed pads under every overhang, as a body of their own that goes into the print file.",
  "min_host_version": "0.61.0",
  "updates": {

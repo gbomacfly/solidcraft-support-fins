@@ -25,11 +25,11 @@ SolidCraft gibt Plugins die Sprache der Oberfläche nicht weiter, deshalb gibt e
 In SolidCraft (ab 0.61) **Einstellungen › Plugins** öffnen und von GitHub installieren:
 
 - Deutsch: `gbomacfly/solidcraft-support-fins`
-- Englisch: `gbomacfly/solidcraft-support-fins@v0.1.0-en` (die aktuelle Version mit `-en`)
+- Englisch: `gbomacfly/solidcraft-support-fins@v0.1.1-en` (die aktuelle Version mit `-en`)
 
 SolidCraft installiert nur aus einem Release mit genau einer Plugin-Zip. Deshalb hat jede Version zwei
-Releases: `v0.1.0` mit dem deutschen Paket (das neueste Release; SolidCraft bietet es als Update an) und
-`v0.1.0-en` mit dem englischen als Vorabversion. Das englische Paket meldet keine Updates von selbst;
+Releases: `v0.1.1` mit dem deutschen Paket (das neueste Release; SolidCraft bietet es als Update an) und
+`v0.1.1-en` mit dem englischen (nicht als neuestes markiert). Das englische Paket meldet keine Updates von selbst;
 für eine neue Version mit dem neuen `-en`-Tag erneut installieren. Oder die Zip-Datei aus den
 [Releases](https://github.com/gbomacfly/solidcraft-support-fins/releases) laden und mit
 **Install plugin…** wählen.

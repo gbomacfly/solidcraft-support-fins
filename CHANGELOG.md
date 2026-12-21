@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Ein Plugin-Zip je Release: `v<version>` Deutsch, `v<version>-en` Englisch. Das englische Release ist
+  keine Vorabversion mehr, weil SolidCraft Vorabversionen nicht installiert.
+  One plugin zip per release: `v<version>` German, `v<version>-en` English. The English release is no
+  longer a pre-release, because SolidCraft does not install pre-releases.
+
 ## 0.1.0
 
 Erste Version / first release.

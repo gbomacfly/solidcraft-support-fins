@@ -23,12 +23,12 @@ SolidCraft does not tell plugins the app language, so each language is its own p
 
 In SolidCraft (0.61 or later) open **Settings › Plugins** and install from GitHub:
 
-- English: `gbomacfly/solidcraft-support-fins@v0.1.0-en` (the current version with `-en`)
+- English: `gbomacfly/solidcraft-support-fins@v0.1.1-en` (the current version with `-en`)
 - German: `gbomacfly/solidcraft-support-fins`
 
 SolidCraft installs only from a release with exactly one plugin zip, so each version has two releases:
-`v0.1.0` with the German package (the latest release, which SolidCraft offers as an update) and
-`v0.1.0-en` with the English one as a pre-release. The English package does not find updates by
+`v0.1.1` with the German package (the latest release, which SolidCraft offers as an update) and
+`v0.1.1-en` with the English one (not marked as latest). The English package does not find updates by
 itself; install again with the new `-en` tag for a new version. Or download the zip from the
 [releases](https://github.com/gbomacfly/solidcraft-support-fins/releases) and pick it with
 **Install plugin…**.
