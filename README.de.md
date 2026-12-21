@@ -23,9 +23,16 @@ Eigene Umsetzung in Rust, kein Code von PrintFins übernommen.
 SolidCraft gibt Plugins die Sprache der Oberfläche nicht weiter, deshalb gibt es je Sprache ein Paket.
 
 In SolidCraft (ab 0.61) **Einstellungen › Plugins** öffnen und von GitHub installieren:
-`gbomacfly/solidcraft-support-fins`. Oder die Zip-Datei aus den
+
+- Deutsch: `gbomacfly/solidcraft-support-fins`
+- Englisch: `gbomacfly/solidcraft-support-fins@v0.1.0-en` (die aktuelle Version mit `-en`)
+
+SolidCraft installiert nur aus einem Release mit genau einer Plugin-Zip. Deshalb hat jede Version zwei
+Releases: `v0.1.0` mit dem deutschen Paket (das neueste Release; SolidCraft bietet es als Update an) und
+`v0.1.0-en` mit dem englischen als Vorabversion. Das englische Paket meldet keine Updates von selbst;
+für eine neue Version mit dem neuen `-en`-Tag erneut installieren. Oder die Zip-Datei aus den
 [Releases](https://github.com/gbomacfly/solidcraft-support-fins/releases) laden und mit
-**Install plugin…** wählen. Neue Releases bietet SolidCraft danach selbst als Update an.
+**Install plugin…** wählen.
 
 ## Bedienung
 
@@ -127,7 +134,7 @@ cargo run --release --bin plan -- teil.stl '{"abstand": 4}'   # oder die Antwort
 solidcraft-cli run script.json --in teil.sc --save mit-stuetzen.sc
 ```
 
-Die CI baut und testet jeden Push. Ein Release: Version in `gen_manifest.py` und
+Die CI baut und testet jeden Push. Ein Release (die CI legt `v<version>` und `v<version>-en` an): Version in `gen_manifest.py` und
 `support-fins-src/Cargo.toml` erhöhen, `CHANGELOG.md` ergänzen, dann `git tag v<version> && git push --tags`.
 
 ## Aufbau
