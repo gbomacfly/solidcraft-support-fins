@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+- Kontaktabstand oben jetzt standardmäßig 0: Die Zinkenspitzen berühren die Fläche wie bei PrintFins.
+  Das Feld erklärt, dass ein Luftspalt genau eine Schichthöhe sein sollte.
+  Top contact gap now defaults to 0: the tine tips touch the face, as in PrintFins. The field explains
+  that an air gap should be exactly one layer height.
+
 ## 0.1.3
 
 - Feld „Körper“ zum Anklicken: Beim Erzeugen den Körper im Ansichtsfenster wählen (ein vorher

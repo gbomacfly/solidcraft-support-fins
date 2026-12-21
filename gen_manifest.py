@@ -6,7 +6,7 @@ language, so each language is its own package. Usage: python3 gen_manifest.py [d
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 REPO = "gbomacfly/solidcraft-support-fins"
 HELP = f"https://github.com/{REPO}/blob/main/"
 
@@ -67,9 +67,11 @@ def build_props():
         "wandstaerke": mm(T("Wandstärke", "Wall thickness"), 0.8, 0.2, 10,
                           T("Am besten ein Vielfaches der Linienbreite (0,4-mm-Düse: 0,8 = zwei Linien)",
                             "Best a multiple of the line width (0.4 mm nozzle: 0.8 = two lines)"), S_FIN),
-        "kontaktabstand": mm(T("Kontaktabstand oben", "Top contact gap"), 0.2, 0, 3,
-                             T("Luft zwischen Zinkenspitzen und gestützter Fläche; meist eine Schichthöhe. 0 = berühren (bricht schwerer).",
-                               "Air between the tine tips and the supported face; usually one layer height. 0 = touching (harder to break off)."), S_TOP),
+        "kontaktabstand": mm(T("Kontaktabstand oben", "Top contact gap"), 0, 0, 3,
+                             T("0 = die Zinken berühren die Fläche (wie PrintFins; hält fester, bricht noch ab). Mit Luft genau eine "
+                               "Schichthöhe eintragen, z. B. 0,2 bei 0,2-mm-Schichten oder 0,12 bei 0,12 mm; mehr lässt den Überhang durchhängen.",
+                               "0 = the tines touch the face (as in PrintFins; holds firmer, still breaks off). For an air gap enter exactly "
+                               "one layer height, e.g. 0.2 for 0.2 mm layers or 0.12 for 0.12 mm; more lets the overhang sag."), S_TOP),
         "zinkenhoehe": mm(T("Zinkenhöhe", "Tine height"), 1.2, 0, 10,
                           T("Die Oberkante der Finne ist ein Kamm aus Zinken, die die Fläche nur punktweise tragen. 0 = glatte Oberkante.",
                             "The top of each fin is a comb of tines that carry the face only at points. 0 = straight top edge."), S_TOP),

@@ -58,12 +58,12 @@ The plugin reads the body's triangle mesh (`model.mesh`) and finds every downwar
 apart and samples each plane in small steps with vertical rays: the supported face above, the bed or the
 part below. Neighbouring free columns make up a fin's outline. It keeps its distance:
 
-- **at the top** the **top contact gap** to the supported face (one layer, so the support breaks off),
+- **at the top** the **top contact gap** to the supported face (default 0: the tine tips touch it, as in PrintFins; for an air gap exactly one layer height),
 - **at the bottom** the **bottom gap** where a fin stands on the part instead of the bed,
 - **at the sides** the **side clearance** to walls, also at steps in the underside.
 
 The fins are sketches with extrusions, so real solid bodies. The tests check on test parts that they
-touch the part nowhere.
+never reach into the part; at most the tine tips touch it.
 
 ## Fields
 
@@ -74,7 +74,7 @@ touch the part nowhere.
 | **Overhang angle** | 45° | measured from vertical, as in slicers |
 | **Fin spacing** | 5 mm | largest gap between two fins |
 | **Wall thickness** | 0.8 mm | best a multiple of the line width |
-| **Top contact gap** | 0.2 mm | air between tine tips and face; 0 = touching |
+| **Top contact gap** | 0 mm | 0 = tines touch the face (as in PrintFins); for an air gap enter exactly one layer height |
 | **Tine height** | 1.2 mm | 0 = straight top edge |
 | **Tine pitch** | 2 mm | distance from tine to tine |
 | **Tine tip width** | 0.4 mm | about one line width |

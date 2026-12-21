@@ -61,12 +61,12 @@ von höchstens dem **Finnenabstand** und tastet jede Ebene in kleinen Schritten 
 ab: oben die gestützte Fläche, unten Druckbett oder Teil. Benachbarte freie Säulen ergeben den Umriss
 einer Finne. Dabei hält es Abstand:
 
-- **oben** den **Kontaktabstand** zur gestützten Fläche (eine Schichthöhe, damit die Stütze abbricht),
+- **oben** den **Kontaktabstand** zur gestützten Fläche (Standard 0: die Zinkenspitzen berühren sie, wie bei PrintFins; mit Luft genau eine Schichthöhe),
 - **unten** den **Abstand zum Teil**, wo eine Finne auf dem Teil steht statt auf dem Bett,
 - **seitlich** den **Seitenabstand** zu Wänden, auch an Stufen der Unterseite.
 
 Die Finnen sind Skizzen mit Extrusion, also echte Volumenkörper. Die Tests prüfen an Testteilen, dass
-sie das Teil nirgends berühren.
+sie nirgends ins Teil ragen; berührt wird es höchstens an den Zinkenspitzen.
 
 ## Felder
 
@@ -77,7 +77,7 @@ sie das Teil nirgends berühren.
 | **Überhangwinkel** | 45° | von der Senkrechten gemessen, wie im Slicer |
 | **Finnenabstand** | 5 mm | größter Abstand zwischen zwei Finnen |
 | **Wandstärke** | 0,8 mm | am besten ein Vielfaches der Linienbreite |
-| **Kontaktabstand oben** | 0,2 mm | Luft zwischen Zinkenspitzen und Fläche; 0 = berühren |
+| **Kontaktabstand oben** | 0 mm | 0 = Zinken berühren die Fläche (wie PrintFins); mit Luft genau eine Schichthöhe eintragen |
 | **Zinkenhöhe** | 1,2 mm | 0 = glatte Oberkante |
 | **Zinkenteilung** | 2 mm | Abstand von Zinke zu Zinke |
 | **Breite der Zinkenspitze** | 0,4 mm | etwa eine Linienbreite |

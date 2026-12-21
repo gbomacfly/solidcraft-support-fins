@@ -92,7 +92,7 @@ impl Default for Params {
             angle: 45.0,
             spacing: 5.0,
             thickness: 0.8,
-            gap_top: 0.2,
+            gap_top: 0.0,
             gap_bottom: 0.2,
             gap_side: 0.4,
             tine_height: 1.2,
@@ -808,6 +808,7 @@ mod tests {
         let p = Params {
             direction: Direction::X,
             braces: false,
+            gap_top: 0.2,
             ..Default::default()
         };
         let s = compute(&m, &p);
@@ -875,6 +876,7 @@ mod tests {
         let p = Params {
             direction: Direction::X,
             braces: false,
+            gap_top: 0.2,
             ..Default::default()
         };
         let s = compute(&m, &p);
