@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Wieder ein Release mit beiden Paketen: So bekommen beide Updates. Erstinstallation aus der Zip.
+  One release with both packages again, so both get updates. First install from the zip.
+
 ## 0.1.1
 
 - Ein Plugin-Zip je Release: `v<version>` Deutsch, `v<version>-en` Englisch. Das englische Release ist

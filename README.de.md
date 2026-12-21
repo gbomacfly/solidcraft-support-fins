@@ -22,17 +22,12 @@ Eigene Umsetzung in Rust, kein Code von PrintFins übernommen.
 
 SolidCraft gibt Plugins die Sprache der Oberfläche nicht weiter, deshalb gibt es je Sprache ein Paket.
 
-In SolidCraft (ab 0.61) **Einstellungen › Plugins** öffnen und von GitHub installieren:
+**Erstinstallation:** die passende Zip aus dem neuesten [Release](https://github.com/gbomacfly/solidcraft-support-fins/releases) laden und in SolidCraft (ab 0.61)
+unter **Einstellungen › Plugins** mit **Install plugin…** wählen. Danach bietet SolidCraft neue Versionen
+selbst als Update an, für jedes Paket.
 
-- Deutsch: `gbomacfly/solidcraft-support-fins`
-- Englisch: `gbomacfly/solidcraft-support-fins@v0.1.1-en` (die aktuelle Version mit `-en`)
-
-SolidCraft installiert nur aus einem Release mit genau einer Plugin-Zip. Deshalb hat jede Version zwei
-Releases: `v0.1.1` mit dem deutschen Paket (das neueste Release; SolidCraft bietet es als Update an) und
-`v0.1.1-en` mit dem englischen (nicht als neuestes markiert). Das englische Paket meldet keine Updates von selbst;
-für eine neue Version mit dem neuen `-en`-Tag erneut installieren. Oder die Zip-Datei aus den
-[Releases](https://github.com/gbomacfly/solidcraft-support-fins/releases) laden und mit
-**Install plugin…** wählen.
+Das Installieren über die GitHub-Adresse (`gbomacfly/solidcraft-support-fins`) geht bei diesem Repo nicht: SolidCraft
+installiert so nur aus einem Release mit genau einer Zip, hier liegen mehrere Pakete in jedem Release.
 
 ## Bedienung
 
@@ -134,7 +129,7 @@ cargo run --release --bin plan -- teil.stl '{"abstand": 4}'   # oder die Antwort
 solidcraft-cli run script.json --in teil.sc --save mit-stuetzen.sc
 ```
 
-Die CI baut und testet jeden Push. Ein Release (die CI legt `v<version>` und `v<version>-en` an): Version in `gen_manifest.py` und
+Die CI baut und testet jeden Push. Ein Release: Version in `gen_manifest.py` und
 `support-fins-src/Cargo.toml` erhöhen, `CHANGELOG.md` ergänzen, dann `git tag v<version> && git push --tags`.
 
 ## Aufbau

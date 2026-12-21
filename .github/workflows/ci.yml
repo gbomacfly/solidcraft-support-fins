@@ -1,15 +1,13 @@
-# Builds, checks and tests both packages on every push and pull request. A tag such as v0.1.0
-# also publishes the releases. SolidCraft installs from a release only if it holds exactly one plugin
-# .zip, so each language gets its own: v0.1.0 with support-fins.zip (German, the latest release, which
-# SolidCraft offers as an update) and v0.1.0-en with support-fins-en.zip (English, a full release marked
-# not latest, because SolidCraft refuses pre-releases; install it with
-# gbomacfly/solidcraft-support-fins@v0.1.0-en).
+# Builds, checks and tests every package on every push and pull request. A tag such as v1.2.3
+# also publishes one release with all packages. SolidCraft's updater looks in the latest release for
+# <plugin-id>.zip, so every package gets updates. Installing by URL needs a release with exactly one
+# zip, so the first install is from the downloaded zip (Install plugin…).
 name: CI
 
 on:
   push:
     branches: [main]
-    tags: ['v*', '!v*-en']
+    tags: ['v*']
   pull_request:
 
 permissions:
@@ -108,11 +106,7 @@ jobs:
             exit 1
           fi
 
-      - name: Publish the releases
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" dist/support-fins.zip --verify-tag --latest \
-            --title "Stützfinnen $GITHUB_REF_NAME (Deutsch)" --notes-file CHANGELOG.md
-          gh release create "$GITHUB_REF_NAME-en" dist/support-fins-en.zip --target "$GITHUB_SHA" --latest=false \
-            --title "Support Fins $GITHUB_REF_NAME (English)" --notes-file CHANGELOG.md
+        run: gh release create "$GITHUB_REF_NAME" dist/support-fins.zip dist/support-fins-en.zip --verify-tag --latest --title "Support Fins / Stützfinnen $GITHUB_REF_NAME" --notes-file CHANGELOG.md

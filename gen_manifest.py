@@ -6,7 +6,7 @@ language, so each language is its own package. Usage: python3 gen_manifest.py [d
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 REPO = "gbomacfly/solidcraft-support-fins"
 HELP = f"https://github.com/{REPO}/blob/main/"
 
