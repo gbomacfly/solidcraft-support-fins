@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "wuerfel.sc", "params": {}, "expect": {"reply": {"result": {"koerper": "Würfel", "finnen": 0}}, "model": {"body_count": 1}}}

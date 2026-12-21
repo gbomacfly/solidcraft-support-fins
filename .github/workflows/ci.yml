@@ -1,0 +1,110 @@
+# Builds, checks and tests both packages on every push and pull request. A tag such as v0.1.0
+# also publishes a release with both packages (German/English), which SolidCraft offers as updates.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SOLIDCRAFT_VERSION: "0.61.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust with the Wasm target
+        working-directory: support-fins-src
+        run: rustup toolchain install
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-tools
+
+      - name: Unit tests
+        working-directory: support-fins-src
+        run: |
+          cargo test --release
+          cargo test --release --features en --target-dir target-en
+          cargo clippy --release --features component-check --all-targets -- -D warnings
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Cache solidcraft-cli
+        id: cli
+        uses: actions/cache@v4
+        with:
+          path: solidcraft-cli
+          key: solidcraft-cli-${{ env.SOLIDCRAFT_VERSION }}-linux-x86_64
+
+      - name: Get solidcraft-cli
+        if: steps.cli.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="solidcraft-cli-$SOLIDCRAFT_VERSION-linux-x86_64"
+          gh release download "v$SOLIDCRAFT_VERSION" --repo tangency-labs/solidcraft --pattern "$name.tar.gz"
+          tar -xzf "$name.tar.gz" --strip-components=1 "$name/solidcraft-cli"
+          rm "$name.tar.gz"
+
+      - name: Check both packages
+        run: |
+          for p in support-fins support-fins-en; do
+            ./solidcraft-cli plugin check "$p"
+            ./solidcraft-cli plugin check "dist/$p.zip"
+          done
+
+      - name: Test both packages
+        run: |
+          for p in support-fins support-fins-en; do
+            ./solidcraft-cli plugin test "$p" --require-cases
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: |
+            dist/support-fins.zip
+            dist/support-fins-en.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: dist
+
+      - name: Check tag, version and repository
+        run: |
+          python3 gen_manifest.py all >/dev/null
+          version=$(jq -r .version support-fins/plugin.json)
+          repo=$(jq -r '.updates.github // empty' support-fins/plugin.json)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in plugin.json (tag v$version instead)."
+            exit 1
+          fi
+          if [ "$repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::updates.github is '$repo', expected $GITHUB_REPOSITORY."
+            exit 1
+          fi
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/support-fins.zip dist/support-fins-en.zip --verify-tag --title "Support Fins $GITHUB_REF_NAME" --notes-file CHANGELOG.md

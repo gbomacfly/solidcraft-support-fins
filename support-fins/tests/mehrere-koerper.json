@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "zwei.sc", "params": {}, "expect": {"error": "invalid_input", "message": "Mehrere Körper"}}

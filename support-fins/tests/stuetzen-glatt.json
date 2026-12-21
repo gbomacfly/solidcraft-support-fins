@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "bruecke.sc", "params": {"richtung": "y", "zinkenhoehe": 0, "bettfuss": false, "querstreben": false}, "expect": {"reply": {"result": {"richtung": "y", "zinken": 0, "fuesse": 0, "streben": 0}}, "model": {"body_count": 2}}}

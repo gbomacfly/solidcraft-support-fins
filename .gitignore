@@ -1,0 +1,6 @@
+target/
+target-en/
+dist/
+*.wasm
+support-fins-en/icons/
+script.json

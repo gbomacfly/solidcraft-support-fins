@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "bruecke.sc", "params": {"koerper": "Teil", "ueberhangwinkel": 30}, "expect": {"reply": {"result": {"koerper": "Teil"}}, "model": {"body_count": 2}}}

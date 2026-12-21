@@ -1,0 +1,377 @@
+{
+ "id": "support-fins",
+ "name": "Stützfinnen",
+ "version": "0.1.0",
+ "description": "Stützen für den 3D-Druck direkt im Modell, nach dem Vorbild von PrintFins: Finnen mit Zinken und Bettfuß unter jedem Überhang, als eigener Körper, der mit in die Druckdatei geht.",
+ "min_host_version": "0.61.0",
+ "updates": {
+  "github": "gbomacfly/solidcraft-support-fins"
+ },
+ "capabilities": [
+  "commands@0.2",
+  "storage@0.1"
+ ],
+ "runtime": {
+  "module": "support-fins.wasm",
+  "data_format": 1,
+  "commands": [
+   "document.inspect",
+   "plugin.preview",
+   "storage.get",
+   "storage.patch",
+   "model.mesh",
+   "timeline.delete",
+   "timeline.group",
+   "component.activate",
+   "component.create",
+   "component.move_bodies",
+   "sketch.create",
+   "sketch.insert_dxf",
+   "sketch.line",
+   "sketch.finish",
+   "solid.extrude",
+   "solid.combine",
+   "body.rename",
+   "file.send_to_slicer"
+  ],
+  "permissions": {
+   "command_groups": [
+    "file"
+   ]
+  },
+  "limits": {
+   "fuel": 50000000000,
+   "memory_mib": 128,
+   "deadline_ms": 30000,
+   "host_calls": 256
+  },
+  "entries": [
+   {
+    "name": "stuetzen",
+    "effect": "edit",
+    "model_group": false,
+    "input_schema": {
+     "type": "object",
+     "title": "Stützfinnen",
+     "description": "Baut Stützen direkt ins Modell: dünne senkrechte Finnen unter jedem Überhang, oben mit Zinken, die die Fläche nur punktweise tragen, unten mit Bettfuß. Sie sind ein eigener Körper „<Teil> Stützen“ und gehen mit in jede STL/3MF-Datei; im Slicer die Stützen-Erzeugung ausschalten. Das Teil muss so liegen, wie es gedruckt wird (Z nach oben, das Bett am tiefsten Punkt). Ein neuer Lauf ersetzt die Stützen dieses Körpers.",
+     "x-solidcraft-icon": "icons/support-fins.svg",
+     "x-solidcraft-help": "https://github.com/gbomacfly/solidcraft-support-fins/blob/main/README.de.md#bedienung",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Erzeugen",
+     "properties": {
+      "koerper": {
+       "type": "string",
+       "title": "Körper",
+       "default": "",
+       "maxLength": 200,
+       "description": "Der Körper, der Stützen bekommt. Leer = der einzige Körper im Entwurf (frühere Stützen zählen nicht)."
+      },
+      "richtung": {
+       "type": "string",
+       "title": "Richtung der Finnen",
+       "default": "auto",
+       "x-solidcraft-section": "Finnen",
+       "description": "Auto nimmt die Richtung, die weniger Finnen braucht. Kreuz stellt Finnen in beide Richtungen (steifer, mehr Material).",
+       "oneOf": [
+        {
+         "const": "auto",
+         "title": "Auto"
+        },
+        {
+         "const": "x",
+         "title": "entlang X"
+        },
+        {
+         "const": "y",
+         "title": "entlang Y"
+        },
+        {
+         "const": "kreuz",
+         "title": "Kreuz (X und Y)"
+        }
+       ]
+      },
+      "ueberhangwinkel": {
+       "type": "number",
+       "title": "Überhangwinkel",
+       "default": 45,
+       "minimum": 10,
+       "maximum": 85,
+       "unit": "°",
+       "description": "Von der Senkrechten gemessen. Unterseiten, die flacher als 90° minus dieser Winkel liegen, bekommen Stützen (Slicer-Standard: 45°).",
+       "x-solidcraft-section": "Finnen"
+      },
+      "abstand": {
+       "type": "number",
+       "title": "Finnenabstand",
+       "default": 5,
+       "minimum": 1,
+       "maximum": 100,
+       "unit": "mm",
+       "description": "Größter Abstand zwischen zwei Finnen unter einem Überhang",
+       "x-solidcraft-section": "Finnen"
+      },
+      "wandstaerke": {
+       "type": "number",
+       "title": "Wandstärke",
+       "default": 0.8,
+       "minimum": 0.2,
+       "maximum": 10,
+       "unit": "mm",
+       "description": "Am besten ein Vielfaches der Linienbreite (0,4-mm-Düse: 0,8 = zwei Linien)",
+       "x-solidcraft-section": "Finnen"
+      },
+      "kontaktabstand": {
+       "type": "number",
+       "title": "Kontaktabstand oben",
+       "default": 0.2,
+       "minimum": 0,
+       "maximum": 3,
+       "unit": "mm",
+       "description": "Luft zwischen Zinkenspitzen und gestützter Fläche; meist eine Schichthöhe. 0 = berühren (bricht schwerer).",
+       "x-solidcraft-section": "Kontakt & Zinken"
+      },
+      "zinkenhoehe": {
+       "type": "number",
+       "title": "Zinkenhöhe",
+       "default": 1.2,
+       "minimum": 0,
+       "maximum": 10,
+       "unit": "mm",
+       "description": "Die Oberkante der Finne ist ein Kamm aus Zinken, die die Fläche nur punktweise tragen. 0 = glatte Oberkante.",
+       "x-solidcraft-section": "Kontakt & Zinken"
+      },
+      "zinkenteilung": {
+       "type": "number",
+       "title": "Zinkenteilung",
+       "default": 2,
+       "minimum": 0.5,
+       "maximum": 50,
+       "unit": "mm",
+       "description": "Abstand von Zinke zu Zinke",
+       "x-solidcraft-section": "Kontakt & Zinken",
+       "x-solidcraft-visible-when": {
+        "not": {
+         "field": "zinkenhoehe",
+         "eq": 0
+        }
+       }
+      },
+      "zinkenspitze": {
+       "type": "number",
+       "title": "Breite der Zinkenspitze",
+       "default": 0.4,
+       "minimum": 0.1,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "Wie breit jede Zinke die Fläche trägt; etwa eine Linienbreite",
+       "x-solidcraft-section": "Kontakt & Zinken",
+       "x-solidcraft-visible-when": {
+        "not": {
+         "field": "zinkenhoehe",
+         "eq": 0
+        }
+       }
+      },
+      "bettfuss": {
+       "type": "boolean",
+       "title": "Bettfuß",
+       "default": true,
+       "description": "Finnen, die auf dem Druckbett stehen, bekommen einen breiten, flachen Fuß für besseren Halt.",
+       "x-solidcraft-section": "Bettfuß"
+      },
+      "fussbreite": {
+       "type": "number",
+       "title": "Fußbreite",
+       "default": 4,
+       "minimum": 0.5,
+       "maximum": 30,
+       "unit": "mm",
+       "description": "Breite quer zur Finne; wo das Teil im Weg ist, wird er schmaler oder entfällt",
+       "x-solidcraft-section": "Bettfuß",
+       "x-solidcraft-visible-when": {
+        "field": "bettfuss",
+        "eq": true
+       }
+      },
+      "fusshoehe": {
+       "type": "number",
+       "title": "Fußhöhe",
+       "default": 0.4,
+       "minimum": 0.1,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "Am besten zwei Schichten",
+       "x-solidcraft-section": "Bettfuß",
+       "x-solidcraft-visible-when": {
+        "field": "bettfuss",
+        "eq": true
+       }
+      },
+      "querstreben": {
+       "type": "boolean",
+       "title": "Querstreben",
+       "default": true,
+       "description": "Verbinden hohe, benachbarte Finnen, damit sie beim Drucken nicht schwingen. Nicht bei Richtung Kreuz.",
+       "x-solidcraft-section": "Querstreben"
+      },
+      "strebenabstand": {
+       "type": "number",
+       "title": "Strebenabstand",
+       "default": 15,
+       "minimum": 3,
+       "maximum": 500,
+       "unit": "mm",
+       "description": "Abstand der Streben entlang der Finnen",
+       "x-solidcraft-section": "Querstreben",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "strebenhoehe": {
+       "type": "number",
+       "title": "Ab Finnenhöhe",
+       "default": 8,
+       "minimum": 1,
+       "maximum": 500,
+       "unit": "mm",
+       "description": "Nur Finnen ab dieser Höhe bekommen Streben",
+       "x-solidcraft-section": "Querstreben",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "strebenanteil": {
+       "type": "number",
+       "title": "Strebenhöhe",
+       "default": 50,
+       "minimum": 10,
+       "maximum": 100,
+       "unit": "%",
+       "description": "Wie weit die Strebe von unten an der Finne hochreicht, in Prozent",
+       "x-solidcraft-section": "Querstreben",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "seitenabstand": {
+       "type": "number",
+       "title": "Seitenabstand",
+       "default": 0.4,
+       "minimum": 0,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "Luft zwischen Finnen und senkrechten Wänden des Teils",
+       "x-solidcraft-section": "Feinheiten"
+      },
+      "bodenabstand": {
+       "type": "number",
+       "title": "Abstand zum Teil unten",
+       "default": 0.2,
+       "minimum": 0,
+       "maximum": 3,
+       "unit": "mm",
+       "description": "Wo eine Finne auf dem Teil steht statt auf dem Bett",
+       "x-solidcraft-section": "Feinheiten"
+      },
+      "aufloesung": {
+       "type": "number",
+       "title": "Abtastschritt",
+       "default": 0.25,
+       "minimum": 0.05,
+       "maximum": 2,
+       "unit": "mm",
+       "description": "Wie fein die Unterseite abgetastet wird; kleiner = genauer, langsamer",
+       "x-solidcraft-section": "Feinheiten"
+      },
+      "mindestlaenge": {
+       "type": "number",
+       "title": "Mindestlänge",
+       "default": 1,
+       "minimum": 0,
+       "maximum": 100,
+       "unit": "mm",
+       "description": "Kürzere Finnen entfallen",
+       "x-solidcraft-section": "Feinheiten"
+      },
+      "netz_toleranz": {
+       "type": "number",
+       "title": "Netzgenauigkeit",
+       "default": 0.05,
+       "minimum": 0.005,
+       "maximum": 2,
+       "unit": "mm",
+       "description": "Sehnenabstand beim Vernetzen des Körpers; bei sehr großen Teilen wird automatisch gröber vernetzt",
+       "x-solidcraft-section": "Feinheiten"
+      },
+      "zusammenfassen": {
+       "type": "boolean",
+       "title": "Teil und Stützen zusammenfassen",
+       "default": true,
+       "description": "Liegt das Teil direkt im Entwurf, kommen Teil und Stützen in eine Komponente „<Teil> Druck“. 3MF-Export und Slicer laden sie dann als ein Objekt mit zwei Teilen, die zusammenbleiben.",
+       "x-solidcraft-section": "Danach"
+      },
+      "slicer": {
+       "type": "string",
+       "title": "An Slicer senden",
+       "default": "",
+       "x-solidcraft-section": "Danach",
+       "description": "Teil und Stützen danach als ein Objekt mit zwei Teilen im Slicer öffnen",
+       "oneOf": [
+        {
+         "const": "",
+         "title": "nicht senden"
+        },
+        {
+         "const": "Bambu Studio",
+         "title": "Bambu Studio"
+        },
+        {
+         "const": "OrcaSlicer",
+         "title": "OrcaSlicer"
+        },
+        {
+         "const": "PrusaSlicer",
+         "title": "PrusaSlicer"
+        }
+       ]
+      }
+     }
+    },
+    "slots": [
+     {
+      "kind": "ribbon",
+      "name": "Model",
+      "label": "Stützfinnen"
+     }
+    ]
+   },
+   {
+    "name": "entfernen",
+    "effect": "edit",
+    "model_group": false,
+    "input_schema": {
+     "type": "object",
+     "title": "Stützfinnen entfernen",
+     "description": "Löscht die Stützen, die dieses Plugin gebaut hat, samt ihren Skizzen.",
+     "x-solidcraft-icon": "icons/support-fins.svg",
+     "x-solidcraft-preview": false,
+     "x-solidcraft-submit-label": "Entfernen",
+     "properties": {
+      "koerper": {
+       "type": "string",
+       "title": "Körper",
+       "default": "",
+       "maxLength": 200,
+       "description": "Nur die Stützen dieses Körpers. Leer = alle."
+      }
+     }
+    }
+   }
+  ]
+ }
+}

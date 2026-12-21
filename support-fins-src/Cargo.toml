@@ -1,0 +1,30 @@
+[package]
+name = "support_fins"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
+wit-bindgen = "0.63"
+
+[features]
+# Englische Texte (Paket support-fins-en); ohne: Deutsch (Paket support-fins)
+en = []
+# prüft die Wasm-Komponente auch auf dem Rechner (cargo check --features component-check)
+component-check = []
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "plan"
+path = "src/bin/plan.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

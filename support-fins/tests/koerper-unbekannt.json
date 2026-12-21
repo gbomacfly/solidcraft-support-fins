@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "bruecke.sc", "params": {"koerper": "Gibtsnicht"}, "expect": {"error": "invalid_input", "message": "gibt es nicht"}}

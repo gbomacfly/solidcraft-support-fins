@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Stützfinnen / Support Fins</title>
+  <path d="M6 10L58 10L58 20L6 20Z" fill="#328bd3" stroke="#34465b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M10 56L10 26L12 22L14 26L16 22L18 26L20 22L22 26L22 56Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M28 56L28 26L30 22L32 26L34 22L36 26L36 56Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M42 56L42 26L44 22L46 26L48 22L50 26L52 22L54 26L54 56Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M4 58L60 58" stroke="#34465b" stroke-width="3" stroke-linecap="round"/>
+</svg>

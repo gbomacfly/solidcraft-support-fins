@@ -1,0 +1,1 @@
+{"entry": "stuetzen", "design": "bruecke.sc", "params": {"richtung": "kreuz", "abstand": 8}, "expect": {"reply": {"result": {"richtung": "kreuz", "streben": 0}}, "model": {"body_count": 2}}}

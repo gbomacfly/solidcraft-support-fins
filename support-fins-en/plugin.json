@@ -1,0 +1,377 @@
+{
+ "id": "support-fins-en",
+ "name": "Support Fins",
+ "version": "0.1.0",
+ "description": "Supports for 3D printing right in the model, after PrintFins: fins with tines and bed pads under every overhang, as a body of their own that goes into the print file.",
+ "min_host_version": "0.61.0",
+ "updates": {
+  "github": "gbomacfly/solidcraft-support-fins"
+ },
+ "capabilities": [
+  "commands@0.2",
+  "storage@0.1"
+ ],
+ "runtime": {
+  "module": "support-fins.wasm",
+  "data_format": 1,
+  "commands": [
+   "document.inspect",
+   "plugin.preview",
+   "storage.get",
+   "storage.patch",
+   "model.mesh",
+   "timeline.delete",
+   "timeline.group",
+   "component.activate",
+   "component.create",
+   "component.move_bodies",
+   "sketch.create",
+   "sketch.insert_dxf",
+   "sketch.line",
+   "sketch.finish",
+   "solid.extrude",
+   "solid.combine",
+   "body.rename",
+   "file.send_to_slicer"
+  ],
+  "permissions": {
+   "command_groups": [
+    "file"
+   ]
+  },
+  "limits": {
+   "fuel": 50000000000,
+   "memory_mib": 128,
+   "deadline_ms": 30000,
+   "host_calls": 256
+  },
+  "entries": [
+   {
+    "name": "stuetzen",
+    "effect": "edit",
+    "model_group": false,
+    "input_schema": {
+     "type": "object",
+     "title": "Support fins",
+     "description": "Builds supports right into the model: thin vertical fins under every overhang, with tines on top that carry the face only at points and pads on the bed. They are a body of their own, \"<part> Supports\", and go into every STL/3MF file; turn support generation off in the slicer. The part must sit as it will be printed (Z up, the bed at its lowest point). Running again replaces this body's supports.",
+     "x-solidcraft-icon": "icons/support-fins.svg",
+     "x-solidcraft-help": "https://github.com/gbomacfly/solidcraft-support-fins/blob/main/README.md#usage",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Create",
+     "properties": {
+      "koerper": {
+       "type": "string",
+       "title": "Body",
+       "default": "",
+       "maxLength": 200,
+       "description": "The body that gets supports. Empty = the only body in the design (earlier supports do not count)."
+      },
+      "richtung": {
+       "type": "string",
+       "title": "Fin direction",
+       "default": "auto",
+       "x-solidcraft-section": "Fins",
+       "description": "Auto takes the direction that needs fewer fins. Cross puts fins in both directions (stiffer, more material).",
+       "oneOf": [
+        {
+         "const": "auto",
+         "title": "Auto"
+        },
+        {
+         "const": "x",
+         "title": "along X"
+        },
+        {
+         "const": "y",
+         "title": "along Y"
+        },
+        {
+         "const": "kreuz",
+         "title": "Cross (X and Y)"
+        }
+       ]
+      },
+      "ueberhangwinkel": {
+       "type": "number",
+       "title": "Overhang angle",
+       "default": 45,
+       "minimum": 10,
+       "maximum": 85,
+       "unit": "°",
+       "description": "Measured from vertical. Downward faces flatter than 90° minus this angle get supports (slicer default: 45°).",
+       "x-solidcraft-section": "Fins"
+      },
+      "abstand": {
+       "type": "number",
+       "title": "Fin spacing",
+       "default": 5,
+       "minimum": 1,
+       "maximum": 100,
+       "unit": "mm",
+       "description": "Largest gap between two fins under an overhang",
+       "x-solidcraft-section": "Fins"
+      },
+      "wandstaerke": {
+       "type": "number",
+       "title": "Wall thickness",
+       "default": 0.8,
+       "minimum": 0.2,
+       "maximum": 10,
+       "unit": "mm",
+       "description": "Best a multiple of the line width (0.4 mm nozzle: 0.8 = two lines)",
+       "x-solidcraft-section": "Fins"
+      },
+      "kontaktabstand": {
+       "type": "number",
+       "title": "Top contact gap",
+       "default": 0.2,
+       "minimum": 0,
+       "maximum": 3,
+       "unit": "mm",
+       "description": "Air between the tine tips and the supported face; usually one layer height. 0 = touching (harder to break off).",
+       "x-solidcraft-section": "Contact & tines"
+      },
+      "zinkenhoehe": {
+       "type": "number",
+       "title": "Tine height",
+       "default": 1.2,
+       "minimum": 0,
+       "maximum": 10,
+       "unit": "mm",
+       "description": "The top of each fin is a comb of tines that carry the face only at points. 0 = straight top edge.",
+       "x-solidcraft-section": "Contact & tines"
+      },
+      "zinkenteilung": {
+       "type": "number",
+       "title": "Tine pitch",
+       "default": 2,
+       "minimum": 0.5,
+       "maximum": 50,
+       "unit": "mm",
+       "description": "Distance from tine to tine",
+       "x-solidcraft-section": "Contact & tines",
+       "x-solidcraft-visible-when": {
+        "not": {
+         "field": "zinkenhoehe",
+         "eq": 0
+        }
+       }
+      },
+      "zinkenspitze": {
+       "type": "number",
+       "title": "Tine tip width",
+       "default": 0.4,
+       "minimum": 0.1,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "How wide each tine carries the face; about one line width",
+       "x-solidcraft-section": "Contact & tines",
+       "x-solidcraft-visible-when": {
+        "not": {
+         "field": "zinkenhoehe",
+         "eq": 0
+        }
+       }
+      },
+      "bettfuss": {
+       "type": "boolean",
+       "title": "Bed pads",
+       "default": true,
+       "description": "Fins that stand on the bed get a wide, flat pad for better adhesion.",
+       "x-solidcraft-section": "Bed pads"
+      },
+      "fussbreite": {
+       "type": "number",
+       "title": "Pad width",
+       "default": 4,
+       "minimum": 0.5,
+       "maximum": 30,
+       "unit": "mm",
+       "description": "Width across the fin; narrower or left out where the part is in the way",
+       "x-solidcraft-section": "Bed pads",
+       "x-solidcraft-visible-when": {
+        "field": "bettfuss",
+        "eq": true
+       }
+      },
+      "fusshoehe": {
+       "type": "number",
+       "title": "Pad height",
+       "default": 0.4,
+       "minimum": 0.1,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "Best two layers",
+       "x-solidcraft-section": "Bed pads",
+       "x-solidcraft-visible-when": {
+        "field": "bettfuss",
+        "eq": true
+       }
+      },
+      "querstreben": {
+       "type": "boolean",
+       "title": "Braces",
+       "default": true,
+       "description": "Join tall neighbouring fins so they do not sway while printing. Not with direction Cross.",
+       "x-solidcraft-section": "Braces"
+      },
+      "strebenabstand": {
+       "type": "number",
+       "title": "Brace spacing",
+       "default": 15,
+       "minimum": 3,
+       "maximum": 500,
+       "unit": "mm",
+       "description": "Distance between braces along the fins",
+       "x-solidcraft-section": "Braces",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "strebenhoehe": {
+       "type": "number",
+       "title": "From fin height",
+       "default": 8,
+       "minimum": 1,
+       "maximum": 500,
+       "unit": "mm",
+       "description": "Only fins at least this tall get braces",
+       "x-solidcraft-section": "Braces",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "strebenanteil": {
+       "type": "number",
+       "title": "Brace height",
+       "default": 50,
+       "minimum": 10,
+       "maximum": 100,
+       "unit": "%",
+       "description": "How far up the fin a brace reaches, in percent",
+       "x-solidcraft-section": "Braces",
+       "x-solidcraft-visible-when": {
+        "field": "querstreben",
+        "eq": true
+       }
+      },
+      "seitenabstand": {
+       "type": "number",
+       "title": "Side clearance",
+       "default": 0.4,
+       "minimum": 0,
+       "maximum": 5,
+       "unit": "mm",
+       "description": "Air between fins and vertical walls of the part",
+       "x-solidcraft-section": "Fine tuning"
+      },
+      "bodenabstand": {
+       "type": "number",
+       "title": "Bottom gap to the part",
+       "default": 0.2,
+       "minimum": 0,
+       "maximum": 3,
+       "unit": "mm",
+       "description": "Where a fin stands on the part instead of the bed",
+       "x-solidcraft-section": "Fine tuning"
+      },
+      "aufloesung": {
+       "type": "number",
+       "title": "Sampling step",
+       "default": 0.25,
+       "minimum": 0.05,
+       "maximum": 2,
+       "unit": "mm",
+       "description": "How finely the underside is sampled; smaller = more exact, slower",
+       "x-solidcraft-section": "Fine tuning"
+      },
+      "mindestlaenge": {
+       "type": "number",
+       "title": "Minimum length",
+       "default": 1,
+       "minimum": 0,
+       "maximum": 100,
+       "unit": "mm",
+       "description": "Shorter fins are left out",
+       "x-solidcraft-section": "Fine tuning"
+      },
+      "netz_toleranz": {
+       "type": "number",
+       "title": "Mesh tolerance",
+       "default": 0.05,
+       "minimum": 0.005,
+       "maximum": 2,
+       "unit": "mm",
+       "description": "Chord tolerance for meshing the body; very large parts are meshed more coarsely by themselves",
+       "x-solidcraft-section": "Fine tuning"
+      },
+      "zusammenfassen": {
+       "type": "boolean",
+       "title": "Group part and supports",
+       "default": true,
+       "description": "If the part sits at the top of the design, part and supports go into one component \"<part> Print\". 3MF export and slicers then load them as one object with two parts that stay together.",
+       "x-solidcraft-section": "Afterwards"
+      },
+      "slicer": {
+       "type": "string",
+       "title": "Send to slicer",
+       "default": "",
+       "x-solidcraft-section": "Afterwards",
+       "description": "Afterwards open part and supports in the slicer as one object with two parts",
+       "oneOf": [
+        {
+         "const": "",
+         "title": "don't send"
+        },
+        {
+         "const": "Bambu Studio",
+         "title": "Bambu Studio"
+        },
+        {
+         "const": "OrcaSlicer",
+         "title": "OrcaSlicer"
+        },
+        {
+         "const": "PrusaSlicer",
+         "title": "PrusaSlicer"
+        }
+       ]
+      }
+     }
+    },
+    "slots": [
+     {
+      "kind": "ribbon",
+      "name": "Model",
+      "label": "Support fins"
+     }
+    ]
+   },
+   {
+    "name": "entfernen",
+    "effect": "edit",
+    "model_group": false,
+    "input_schema": {
+     "type": "object",
+     "title": "Remove support fins",
+     "description": "Deletes the supports this plugin built, with their sketches.",
+     "x-solidcraft-icon": "icons/support-fins.svg",
+     "x-solidcraft-preview": false,
+     "x-solidcraft-submit-label": "Remove",
+     "properties": {
+      "koerper": {
+       "type": "string",
+       "title": "Body",
+       "default": "",
+       "maxLength": 200,
+       "description": "Only this body's supports. Empty = all of them."
+      }
+     }
+    }
+   }
+  ]
+ }
+}
