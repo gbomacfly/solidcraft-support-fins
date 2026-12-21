@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Feld „Körper“ zum Anklicken: Beim Erzeugen den Körper im Ansichtsfenster wählen (ein vorher
+  ausgewählter Körper ist schon eingetragen), beim Entfernen das Teil oder seine Stützen.
+  "Body" is picked in the viewport: click the body when creating (a body selected beforehand is
+  filled in), and the part or its supports when removing.
+
 ## 0.1.2
 
 - Wieder ein Release mit beiden Paketen: So bekommen beide Updates. Erstinstallation aus der Zip.

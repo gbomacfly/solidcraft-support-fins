@@ -1,7 +1,7 @@
 {
  "id": "support-fins",
  "name": "Stützfinnen",
- "version": "0.1.2",
+ "version": "0.1.3",
  "description": "Stützen für den 3D-Druck direkt im Modell, nach dem Vorbild von PrintFins: Finnen mit Zinken und Bettfuß unter jedem Überhang, als eigener Körper, der mit in die Druckdatei geht.",
  "min_host_version": "0.61.0",
  "updates": {
@@ -61,11 +61,16 @@
      "x-solidcraft-submit-label": "Erzeugen",
      "properties": {
       "koerper": {
-       "type": "string",
+       "type": "array",
        "title": "Körper",
-       "default": "",
-       "maxLength": 200,
-       "description": "Der Körper, der Stützen bekommt. Leer = der einzige Körper im Entwurf (frühere Stützen zählen nicht)."
+       "maxItems": 1,
+       "description": "Den Körper anklicken, der Stützen bekommt. Leer = der einzige Körper im Entwurf (frühere Stützen zählen nicht).",
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
       },
       "richtung": {
        "type": "string",
@@ -363,11 +368,16 @@
      "x-solidcraft-submit-label": "Entfernen",
      "properties": {
       "koerper": {
-       "type": "string",
+       "type": "array",
        "title": "Körper",
-       "default": "",
-       "maxLength": 200,
-       "description": "Nur die Stützen dieses Körpers. Leer = alle."
+       "maxItems": 1,
+       "description": "Teil oder Stützen anklicken, um nur diese Stützen zu entfernen. Leer = alle.",
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
       }
      }
     }

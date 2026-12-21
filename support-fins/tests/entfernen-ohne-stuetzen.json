@@ -1,0 +1,1 @@
+{"entry": "entfernen", "design": "bruecke.sc", "params": {"koerper": [{"type": "body", "name": "Teil"}]}, "expect": {"error": "invalid_input", "message": "keine Stützen"}}

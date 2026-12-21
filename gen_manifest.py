@@ -6,7 +6,7 @@ language, so each language is its own package. Usage: python3 gen_manifest.py [d
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 REPO = "gbomacfly/solidcraft-support-fins"
 HELP = f"https://github.com/{REPO}/blob/main/"
 
@@ -33,7 +33,9 @@ def flag(title, default, desc, section=None):
 
 
 def koerper(desc):
-    return {"type": "string", "title": T("Körper", "Body"), "default": "", "maxLength": 200, "description": desc}
+    # im Ansichtsfenster anklicken; Skripte dürfen auch den Namen als Text schicken
+    return {"type": "array", "title": T("Körper", "Body"), "maxItems": 1, "description": desc,
+            "x-solidcraft-selection": {"version": 1, "accept": ["body"]}}
 
 
 def build_props():
@@ -47,8 +49,8 @@ def build_props():
     BRACES = {"field": "querstreben", "eq": True}
     TINES = {"not": {"field": "zinkenhoehe", "eq": 0}}
     return {
-        "koerper": koerper(T("Der Körper, der Stützen bekommt. Leer = der einzige Körper im Entwurf (frühere Stützen zählen nicht).",
-                             "The body that gets supports. Empty = the only body in the design (earlier supports do not count).")),
+        "koerper": koerper(T("Den Körper anklicken, der Stützen bekommt. Leer = der einzige Körper im Entwurf (frühere Stützen zählen nicht).",
+                             "Click the body that gets supports. Empty = the only body in the design (earlier supports do not count).")),
         "richtung": {"type": "string", "title": T("Richtung der Finnen", "Fin direction"), "default": "auto", "x-solidcraft-section": S_FIN,
                      "description": T("Auto nimmt die Richtung, die weniger Finnen braucht. Kreuz stellt Finnen in beide Richtungen (steifer, mehr Material).",
                                       "Auto takes the direction that needs fewer fins. Cross puts fins in both directions (stiffer, more material)."),
@@ -157,7 +159,7 @@ def build():
                 "x-solidcraft-icon": icon,
                 "x-solidcraft-preview": False,
                 "x-solidcraft-submit-label": T("Entfernen", "Remove"),
-                "properties": {"koerper": koerper(T("Nur die Stützen dieses Körpers. Leer = alle.", "Only this body's supports. Empty = all of them."))},
+                "properties": {"koerper": koerper(T("Teil oder Stützen anklicken, um nur diese Stützen zu entfernen. Leer = alle.", "Click a part or its supports to remove only those. Empty = all of them."))},
             },
         },
     ]

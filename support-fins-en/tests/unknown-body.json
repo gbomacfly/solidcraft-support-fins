@@ -1,1 +1,1 @@
-{"entry": "stuetzen", "design": "bruecke.sc", "params": {"koerper": "Nope"}, "expect": {"error": "invalid_input", "message": "There is no body"}}
+{"entry": "stuetzen", "design": "bruecke.sc", "params": {"koerper": [{"type": "body", "name": "Nope"}]}, "expect": {"error": "invalid_input", "message": "There is no body"}}

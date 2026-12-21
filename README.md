@@ -37,7 +37,7 @@ way only from a release with exactly one zip, and each release here holds severa
 4. Export (3MF/STL) or **Send to slicer**, and **turn support generation off** in the slicer.
 
 Running it again for the same body replaces its old supports. **Remove support fins** (Plugins menu)
-deletes them. Each run is one undo step.
+deletes them: click the part or its supports, or nothing for all. Each run is one undo step.
 
 For scripts and MCP: `support-fins-en.stuetzen` and `support-fins-en.entfernen` (German package:
 `support-fins.…`); the field names are the same in both packages, e.g.
@@ -69,7 +69,7 @@ touch the part nowhere.
 
 | Field | Default | Meaning |
 |---|---|---|
-| **Body** | empty | Which body gets supports; empty = the only one in the design |
+| **Body** | empty | Click the body in the viewport; one selected beforehand is filled in; empty = the only one in the design |
 | **Fin direction** | Auto | along X, along Y, Cross (both) or Auto (the direction with fewer fins) |
 | **Overhang angle** | 45° | measured from vertical, as in slicers |
 | **Fin spacing** | 5 mm | largest gap between two fins |

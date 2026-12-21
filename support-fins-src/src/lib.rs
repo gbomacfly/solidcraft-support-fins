@@ -66,6 +66,25 @@ mod component {
         }
     }
 
+    /// Der Körper aus dem Feld „Körper“: im Dialog angeklickt (`[{"type": "body", "name": …}]`),
+    /// aus Skripten auch als Name.
+    fn picked_body(v: &Value) -> String {
+        match v.get("koerper") {
+            Some(Value::String(s)) => s.trim().to_string(),
+            Some(Value::Array(a)) => a
+                .first()
+                .and_then(|it| {
+                    it.get("name")
+                        .and_then(Value::as_str)
+                        .or_else(|| it.as_str())
+                })
+                .unwrap_or("")
+                .trim()
+                .to_string(),
+            _ => String::new(),
+        }
+    }
+
     struct Plugin;
 
     impl Guest for Plugin {
@@ -202,7 +221,8 @@ mod component {
             .collect();
 
         // welcher Körper?
-        let wanted = text(v, "koerper");
+        let wanted = picked_body(v);
+        let wanted = wanted.as_str();
         let part = if !wanted.is_empty() {
             if !doc.bodies.iter().any(|b| b == wanted) {
                 return Err(invalid(
@@ -471,11 +491,19 @@ mod component {
     /// Stützen eines Körpers (oder aller) wieder entfernen.
     fn remove(v: &Value) -> Result<Value, PluginError> {
         let saved = stored()?;
-        let wanted = text(v, "koerper");
+        let wanted = picked_body(v);
+        let wanted = wanted.as_str();
+        // angeklickt werden kann das Teil oder sein Stützen-Körper
+        let owner = saved
+            .iter()
+            .find(|(part, e)| {
+                part.as_str() == wanted || e.get("koerper").and_then(Value::as_str) == Some(wanted)
+            })
+            .map(|(part, _)| part.clone());
         let parts: Vec<String> = if wanted.is_empty() {
             saved.keys().cloned().collect()
-        } else if saved.contains_key(wanted) {
-            vec![wanted.to_string()]
+        } else if let Some(part) = owner {
+            vec![part]
         } else {
             return Err(invalid(
                 "koerper",

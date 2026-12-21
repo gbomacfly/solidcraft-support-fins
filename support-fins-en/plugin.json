@@ -1,7 +1,7 @@
 {
  "id": "support-fins-en",
  "name": "Support Fins",
- "version": "0.1.2",
+ "version": "0.1.3",
  "description": "Supports for 3D printing right in the model, after PrintFins: fins with tines and bed pads under every overhang, as a body of their own that goes into the print file.",
  "min_host_version": "0.61.0",
  "updates": {
@@ -61,11 +61,16 @@
      "x-solidcraft-submit-label": "Create",
      "properties": {
       "koerper": {
-       "type": "string",
+       "type": "array",
        "title": "Body",
-       "default": "",
-       "maxLength": 200,
-       "description": "The body that gets supports. Empty = the only body in the design (earlier supports do not count)."
+       "maxItems": 1,
+       "description": "Click the body that gets supports. Empty = the only body in the design (earlier supports do not count).",
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
       },
       "richtung": {
        "type": "string",
@@ -363,11 +368,16 @@
      "x-solidcraft-submit-label": "Remove",
      "properties": {
       "koerper": {
-       "type": "string",
+       "type": "array",
        "title": "Body",
-       "default": "",
-       "maxLength": 200,
-       "description": "Only this body's supports. Empty = all of them."
+       "maxItems": 1,
+       "description": "Click a part or its supports to remove only those. Empty = all of them.",
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
       }
      }
     }

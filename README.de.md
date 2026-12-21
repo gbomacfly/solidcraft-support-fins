@@ -39,7 +39,7 @@ installiert so nur aus einem Release mit genau einer Zip, hier liegen mehrere Pa
 4. Exportieren (3MF/STL) oder **An Slicer senden**, im Slicer die Stützen-Erzeugung **ausschalten**.
 
 Ein neuer Lauf für denselben Körper ersetzt dessen alte Stützen. **Stützfinnen entfernen** (Plugins-Menü)
-löscht sie wieder. Jeder Lauf ist ein Rückgängig-Schritt.
+löscht sie wieder: Teil oder Stützen anklicken, oder nichts für alle. Jeder Lauf ist ein Rückgängig-Schritt.
 
 Für Skripte und MCP: `support-fins.stuetzen` und `support-fins.entfernen` (englisches Paket:
 `support-fins-en.…`); die Feldnamen sind in beiden Paketen dieselben, z. B.
@@ -72,7 +72,7 @@ sie das Teil nirgends berühren.
 
 | Feld | Standard | Bedeutung |
 |---|---|---|
-| **Körper** | leer | Welcher Körper Stützen bekommt; leer = der einzige im Entwurf |
+| **Körper** | leer | Den Körper im Ansichtsfenster anklicken; ein vorher ausgewählter ist schon eingetragen; leer = der einzige im Entwurf |
 | **Richtung der Finnen** | Auto | entlang X, entlang Y, Kreuz (beide) oder Auto (die Richtung mit weniger Finnen) |
 | **Überhangwinkel** | 45° | von der Senkrechten gemessen, wie im Slicer |
 | **Finnenabstand** | 5 mm | größter Abstand zwischen zwei Finnen |
